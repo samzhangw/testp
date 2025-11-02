@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>點點圍四角線 - 策略對戰遊戲</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-decoration"></div>
+    
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo-icon">⬢</div>
+                    <h1>點點圍四角線</h1>
+                </div>
+                <p class="header-subtitle">策略對戰 · 智慧挑戰</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="game-wrapper">
+                <section class="score-section">
+                    <div class="score-card player1-card">
+                        <div class="score-header">
+                            <div class="player-badge player1-badge">
+                                <span class="player-icon">👤</span>
+                            </div>
+                            <div class="player-info">
+                                <h3 class="player-name">玩家 1</h3>
+                                <p class="player-status" id="player1-status">準備中</p>
+                            </div>
+                        </div>
+                        <div class="score-display">
+                            <span class="score-label">分數</span>
+                            <span class="score-value" id="score1">0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="vs-divider">
+                        <span>VS</span>
+                    </div>
+                    
+                    <div class="score-card player2-card">
+                        <div class="score-header">
+                            <div class="player-badge player2-badge">
+                                <span class="player-icon" id="player2-icon">👤</span>
+                            </div>
+                            <div class="player-info">
+                                <h3 class="player-name" id="player2-name">玩家 2</h3>
+                                <p class="player-status" id="player2-status">等待中</p>
+                            </div>
+                        </div>
+                        <div class="score-display">
+                            <span class="score-label">分數</span>
+                            <span class="score-value" id="score2">0</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="canvas-section">
+                    <div class="canvas-wrapper">
+                        <canvas id="game-canvas"></canvas>
+                        <div class="canvas-overlay"></div>
+                    </div>
+                </section>
+
+                <section class="action-section hidden" id="action-bar">
+                    <div class="action-buttons">
+                        <button id="confirm-line-button" class="action-btn confirm-btn">
+                            <span class="btn-icon">✓</span>
+                            <span>確認連線</span>
+                        </button>
+                        <button id="cancel-line-button" class="action-btn cancel-btn">
+                            <span class="btn-icon">✕</span>
+                            <span>取消選取</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="game-over-section hidden" id="game-over-message">
+                    <div class="game-over-card">
+                        <div class="trophy-icon">🏆</div>
+                        <h2 class="winner-title" id="winner-text">遊戲結束</h2>
+                        <div class="winner-animation"></div>
+                    </div>
+                </section>
+
+                <section class="controls-section">
+                    <div class="controls-card">
+                        <div class="controls-header">
+                            <h2 class="controls-title">
+                                <span class="icon">⚙️</span>
+                                遊戲設定
+                            </h2>
+                        </div>
+                        
+                        <div class="controls-body">
+                            <div class="control-group">
+                                <label class="control-label">
+                                    <span class="label-icon">🎮</span>
+                                    遊戲模式
+                                </label>
+                                <select id="game-mode" class="control-input select-input">
+                                    <option value="pvp">玩家 vs 玩家</option>
+                                    <option value="pvc">玩家 vs 電腦</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label class="control-label">
+                                    <span class="label-icon">📐</span>
+                                    棋盤大小
+                                </label>
+                                <div class="size-inputs">
+                                    <input id="board-rows" type="number" min="2" max="12" value="4" class="control-input number-input" />
+                                    <span class="size-separator">×</span>
+                                    <input id="board-cols" type="number" min="2" max="12" value="4" class="control-input number-input" />
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label class="control-label">
+                                    <span class="label-icon">📏</span>
+                                    連線長度
+                                </label>
+                                <input id="line-length" type="number" min="1" max="10" value="1" class="control-input number-input" />
+                            </div>
+
+                            <button id="reset-button" class="primary-button">
+                                <span class="button-icon">🔄</span>
+                                <span>重新開始</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
